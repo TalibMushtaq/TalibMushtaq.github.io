@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-11-30] - Restore Light Mode Under the Red Palette
+
+**What changed:** Made the right-hand surface theme-aware again in `src/styles/theme.css`: the default `:root` is now light (`--surface: #f5f5f5`, `--on-surface: #1f1f1f`, `color-scheme: light`, `--text-secondary` a translucent ink) and `:root.dark` repaints it to `#1f1f1f`/`#f5f5f5`. `--accent-text` is `#d92b2b` in light mode for AA contrast on the light grey, and stays `--accent` in dark. `--panel`, `--on-panel`, `--accent` and `--on-accent` remain red/white in both themes.
+
+**Why:** The previous commit dropped the `:root.dark` block, so the theme toggle did nothing and every visitor got the dark surface.
+
+**Impact:** Light mode shows red block + light grey page + ink copy; the toggle now visibly swaps the right side, and the navbar/badge toggle again reports the mode correctly.
+
+
 ## [2026-11-30] - Red and Ink Palette
 
 **What changed:** Repainted the tokens in `src/styles/theme.css`: `--panel` and `--accent` are now `#ff3b3b`, `--on-panel`/`--on-accent` are `#ffffff`, the right-hand `--surface` is `#1f1f1f` with `--on-surface`/`--text` at `#f5f5f5`, and `--accent-text` reuses the accent instead of a darker shade. `--text-secondary` and `--border-on-panel` were retinted to translucent white, and `color-scheme` is now `dark`.

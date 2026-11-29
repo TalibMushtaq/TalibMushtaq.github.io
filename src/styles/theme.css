@@ -1,7 +1,8 @@
 /*
  * Theme tokens and base styles for the whole site. The split-screen palette is the
- * source of truth: a red panel block on the left, a dark ink surface on the right,
- * and a single red accent shared by headings, buttons and the cursor dot.
+ * source of truth: a red panel block on the left, a right-hand surface that the
+ * theme toggle repaints (light grey by day, ink by night), and a single red accent
+ * shared by headings, buttons and the cursor dot.
  */
 *,
 *::before,
@@ -12,29 +13,29 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Left colour block and the type that sits on it. */
+  /* Left colour block and the type that sits on it. Stays red in both themes. */
   --panel: #ff3b3b;
   --on-panel: #ffffff;
 
-  /* Right side of the split. */
-  --surface: #1f1f1f;
-  --on-surface: #f5f5f5;
+  /* Right side of the split — this is what the theme toggle repaints. */
+  --surface: #f5f5f5;
+  --on-surface: #1f1f1f;
 
   /* Constant light grey, used for type over the coloured project strips. */
   --text: #f5f5f5;
 
-  /* Accent for headings, buttons and the cursor dot. White on red clears AA, so
-     --accent-text can just reuse the accent instead of a darker shade. */
+  /* Accent for headings, buttons and the cursor dot. --accent-text is a slightly
+     darker red, because raw #ff3b3b on the light grey surface is only ~3.2:1. */
   --accent: #ff3b3b;
   --on-accent: #ffffff;
-  --accent-text: var(--accent);
+  --accent-text: #d92b2b;
 
   /* Derived aliases: component styles talk in roles, not raw hex. */
   --bg-primary: var(--surface);
   --text-primary: var(--on-surface);
-  --text-secondary: rgba(245, 245, 245, 0.62);
+  --text-secondary: rgba(31, 31, 31, 0.62);
   --accent-contrast: var(--on-accent);
   --cursor-color: var(--accent);
   --toggle-color: var(--on-panel);
@@ -47,11 +48,15 @@
   --nav-height: 4rem;
 }
 
-/*
- * The palette above is a single fixed scheme: ink on the right, red on the left.
- * The theme toggle no longer repaints anything, so it stays visually identical in
- * both modes and the tokens are never overridden.
- */
+/* Dark mode repaints the right-hand surface to ink and the type to light grey;
+   the red block and its white mark stay put so the split reads the same. */
+:root.dark {
+  color-scheme: dark;
+  --surface: #1f1f1f;
+  --on-surface: #f5f5f5;
+  --text-secondary: rgba(245, 245, 245, 0.62);
+  --accent-text: var(--accent);
+}
 
 @keyframes dropIn {
   0% {
