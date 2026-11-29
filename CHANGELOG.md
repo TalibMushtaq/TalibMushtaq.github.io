@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-11-30] - SEO Pass, Red Favicon and an OG Card
+
+**What changed:** Retinted the favicon tile from amber `#f5a524` to `#ff3b3b`. Rewrote the head in `index.html`: full name in the title, a 140-character description, keywords, author, robots and theme-color meta, canonical link, `rel="me"` links, Open Graph tags (`og:site_name`, `og:locale`, `og:image` 1200x630 with dimensions and alt) and a `summary_large_image` Twitter card. Added JSON-LD `Person` + `WebSite` with `alternateName` for Talib Mushtaq, Dar Talib and Talib Dar. `src/router/index.js` now rewrites title, description, canonical and the og/twitter duplicates on every navigation, with per-route copy. New `public/robots.txt`, `public/sitemap.xml`, `public/CNAME` and `public/og-image.png` (generated from an SVG with `rsvg-convert`). Markup fixes: the home `h1` reads "Hi, I'm Talib Mushtaq", `/projects` and `/contact` gain `sr-only` `h1`s, project names are `h2`s, the decorative Contact word is a `span`, and the badge/avatar labels use the full name. Added an `.sr-only` utility to `theme.css` and name aliases to `site.js`.
+
+**Why:** The owner asked for an SEO pass and supplied the full name plus the variants used across profiles. Project and skill copy was taken from the GitHub API (19 public repos) and the linked `linkedin.com/in/talib-dar` profile.
+
+**Impact:** Every route now exposes its own crawlable title/description/canonical in the DOM, `dartalib.tech` has a sitemap and robots file, link previews render a branded card instead of a blank box, and search engines can resolve the name variants to one `Person` entity. Verified with headless Chromium that `/projects` reports its own title, description, canonical and `og:url`, and that the favicon tile is `#ff3b3b`.
+
+**Follow-ups:** Submit `https://dartalib.tech/sitemap.xml` in Google Search Console and Bing Webmaster Tools. LinkedIn lists the owner as an engineering student in Moodubidire, Karnataka — confirm whether `jobTitle` should stay "Full-Stack Developer" and whether a location or employer belongs in the schema. `site.email` is still empty, so no `mailto:` appears in the contact list or schema.
+
+
 ## [2026-11-30] - Draw the 𝓣 as Live Text
 
 **What changed:** Replaced every outlined 𝓣 path with the owner's text-based 512x512 SVG: `src/components/ScriptT.vue` (navbar + home badge), `public/favicon.svg` (nested 512 viewBox inside the 64px tile) and `public/script-t-favicon.svg` (verbatim). The component keeps only `viewBox="0 0 512 512"` so callers set the size; `NavBar.vue` `.mark` is now `3.6rem` square to compensate for the frame's padding, and `BadgeColumn.vue` renders the mark in a `170x170` box at `(15, 23)` so the visible ink stays roughly 105 units wide inside the ring.

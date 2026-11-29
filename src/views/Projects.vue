@@ -6,6 +6,7 @@ import { projects } from '../data/site.js'
 <template>
   <main>
     <NavBar />
+    <h1 class="sr-only">Projects by Talib Mushtaq Dar</h1>
     <div class="project-grid">
       <a
         v-for="project in projects"
@@ -16,7 +17,7 @@ import { projects } from '../data/site.js'
         target="_blank"
         rel="noopener"
       >
-        <span class="project-name">{{ project.name }}</span>
+        <h2 class="project-name">{{ project.name }}</h2>
         <span class="project-subtitle">{{ project.subtitle }}</span>
       </a>
 

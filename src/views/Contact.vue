@@ -18,7 +18,8 @@ const filteredPlatforms = computed(() => {
 <template>
   <main>
     <NavBar />
-    <h1 class="backdrop" aria-hidden="true">Contact</h1>
+    <h1 class="sr-only">Contact Talib Mushtaq Dar</h1>
+    <span class="backdrop" aria-hidden="true">Contact</span>
 
     <div class="contact-card">
       <input

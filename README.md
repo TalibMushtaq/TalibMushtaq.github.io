@@ -14,14 +14,18 @@ Live at **https://dartalib.tech/** · `https://talibmushtaq.github.io/` redirect
 ## Structure
 
 ```
-index.html              shell: fonts, meta, pre-paint theme script
+index.html              shell: fonts, SEO meta + JSON-LD, pre-paint theme script
+public/
+  favicon.svg           red tile + the 𝓣 mark
+  og-image.png          1200x630 social card
+  robots.txt, sitemap.xml, CNAME
 src/
   main.js               mount point
   App.vue               router outlet + custom cursor + route transition
-  router/index.js       /, /projects, /contact (history mode) and titles
+  router/index.js       /, /projects, /contact (history mode) + per-route SEO head
   styles/theme.css      design tokens, dark palette, base styles, focus states
   composables/useTheme.js   light/dark state persisted to localStorage
-  data/site.js          name, socials, contact platforms, project list
+  data/site.js          name/aliases, socials, contact platforms, project list
   data/icons.js         inline SVG brand marks
   components/
     NavBar.vue          accent bar with links and theme toggle

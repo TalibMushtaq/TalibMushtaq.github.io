@@ -4,7 +4,10 @@
 import { icons } from './icons.js'
 
 export const site = {
-  name: 'Talib Mushtaq',
+  // Public name is the full one; the aliases below are the variants used across
+  // socials and CVs, kept here so SEO copy and schema stay consistent.
+  name: 'Talib Mushtaq Dar',
+  aliases: ['Talib Mushtaq', 'Dar Talib', 'Talib'],
   handle: 'TalibMushtaq',
   // TODO: set a real inbox (e.g. 'hi@dartalib.tech'). While empty, the mail row
   // is hidden rather than shipping a mailto: link that goes nowhere.

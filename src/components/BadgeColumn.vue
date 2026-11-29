@@ -55,7 +55,7 @@ onMounted(() => {
       @mouseleave="flip"
     >
       <!-- Static monogram layer, revealed again when the avatar is not hovered. -->
-      <svg class="static" viewBox="0 0 200 200" aria-label="Talib Mushtaq">
+      <svg class="static" viewBox="0 0 200 200" aria-label="Talib Mushtaq Dar">
         <!-- 𝓣 mark from the shared component. The 512x512 frame is mostly padding,
              so the box is larger than the visible ink to keep the glyph centred
              inside the ring without touching the lettering. -->
@@ -100,7 +100,7 @@ onMounted(() => {
         </text>
       </svg>
 
-      <img class="avatar" :src="avatarUrl" alt="Talib Mushtaq" loading="lazy" />
+      <img class="avatar" :src="avatarUrl" alt="Talib Mushtaq Dar" loading="lazy" />
     </div>
   </div>
 </template>

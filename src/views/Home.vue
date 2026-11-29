@@ -9,7 +9,7 @@ import { socials } from '../data/site.js'
 
     <section class="intro">
       <div class="intro-inner">
-        <h1>Hi, I'm Talib</h1>
+        <h1>Hi, I'm Talib Mushtaq</h1>
 
         <p>
           I'm a full-stack developer. Most of what I build lives on the web:
