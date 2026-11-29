@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-11-30] - Draw the 𝓣 as Live Text
+
+**What changed:** Replaced every outlined 𝓣 path with the owner's text-based 512x512 SVG: `src/components/ScriptT.vue` (navbar + home badge), `public/favicon.svg` (nested 512 viewBox inside the 64px tile) and `public/script-t-favicon.svg` (verbatim). The component keeps only `viewBox="0 0 512 512"` so callers set the size; `NavBar.vue` `.mark` is now `3.6rem` square to compensate for the frame's padding, and `BadgeColumn.vue` renders the mark in a `170x170` box at `(15, 23)` so the visible ink stays roughly 105 units wide inside the ring.
+
+**Why:** The owner asked for the character rather than a traced outline, using their exact `Cambria Math, STIX Two Math, serif` stack and black fill.
+
+**Impact:** The mark is a normal `<text>` node, so it depends on an installed math font: this machine falls back to DejaVu Math TeX Gyre / Noto Sans Math and renders correctly, while a system with none of those fonts shows a fallback serif or tofu. Ink metrics used for the sizes were measured by rendering with `rsvg-convert`; a different font shifts the glyph slightly but nothing clips.
+
+**Follow-ups:** The favicon tile is still the old amber `#f5a524`; it can be switched to the red palette if the owner wants the tab icon to match. If the font dependency proves fragile, the previous outlined path is in git history at `c27a2bf`.
+
+
 ## [2026-11-30] - Restore Light Mode Under the Red Palette
 
 **What changed:** Made the right-hand surface theme-aware again in `src/styles/theme.css`: the default `:root` is now light (`--surface: #f5f5f5`, `--on-surface: #1f1f1f`, `color-scheme: light`, `--text-secondary` a translucent ink) and `:root.dark` repaints it to `#1f1f1f`/`#f5f5f5`. `--accent-text` is `#d92b2b` in light mode for AA contrast on the light grey, and stays `--accent` in dark. `--panel`, `--on-panel`, `--accent` and `--on-accent` remain red/white in both themes.

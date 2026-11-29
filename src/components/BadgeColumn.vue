@@ -56,15 +56,16 @@ onMounted(() => {
     >
       <!-- Static monogram layer, revealed again when the avatar is not hovered. -->
       <svg class="static" viewBox="0 0 200 200" aria-label="Talib Mushtaq">
-        <!-- 𝓣 mark from the shared component, sized to sit inside the ring without
-             touching the lettering. -->
+        <!-- 𝓣 mark from the shared component. The 512x512 frame is mostly padding,
+             so the box is larger than the visible ink to keep the glyph centred
+             inside the ring without touching the lettering. -->
         <ScriptT
           class="monogram"
           aria-hidden="true"
-          x="47.14"
-          y="58"
-          width="105.71"
-          height="84"
+          x="15"
+          y="23"
+          width="170"
+          height="170"
         />
       </svg>
 

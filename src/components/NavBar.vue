@@ -46,13 +46,13 @@ nav {
   color: var(--accent-contrast);
 }
 
-/* Script mark, no surrounding circle: sized by height so the glyph keeps its
-   natural 881x710 aspect. */
+/* Script mark, no surrounding circle. The 512x512 frame carries padding around
+   the glyph, so the box is sized up to keep the ink close to the old 2.1rem. */
 .mark {
   display: block;
-  height: 2.1rem;
+  height: 3.6rem;
   width: auto;
-  aspect-ratio: 930 / 739;
+  aspect-ratio: 1;
   transition: opacity 0.2s;
 }
 
