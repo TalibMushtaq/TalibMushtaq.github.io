@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-11-30] - Favicon: Bigger Glyph, PNG Touch Icon, Cache Busted
+
+**What changed:** Cropped the nested viewBox in `public/favicon.svg` to the glyph's ink box (`98 96 316 270`) and scaled it to `44x37.6` inside the 64px tile, so the 𝓣 no longer sits in the 512 frame's padding. Added `public/apple-touch-icon.png` (180x180, opaque red, rendered from an SVG source with `rsvg-convert`) and pointed the `apple-touch-icon` link at it — iOS ignores SVG touch icons. The favicon link now carries `?v=2` so Chrome drops its cached copy of the old icon.
+
+**Why:** The owner asked for the favicon to be fixed. At 16px the previous 62%-of-tile glyph read as a smudge, and the SVG touch icon never worked on iOS.
+
+**Impact:** The tab icon shows the DejaVu 𝓣 at ~69% of the tile (up from 62%), matching the old icon's proportions; iOS home-screen bookmarks get a proper PNG. Verified the 64px and 16px renders and that the tile corners stay transparent.
+
+**Follow-ups:** Bump `?v=` on the favicon link whenever the icon changes, since browsers cache favicons far longer than other assets.
+
+
 ## [2026-11-30] - One T Shape Everywhere
 
 **What changed:** Replaced the live `<text>𝓣</text>` in `src/components/ScriptT.vue`, `public/favicon.svg` and `public/script-t-favicon.svg` with the DejaVu Math TeX Gyre outline for U+1D4E3, converted to a path with fontTools and baked at the same 512x512 / font-size 320 / baseline 350 geometry as the owner's snippet (ink lands at `98,96`–`414,366`). Comments now record where the outline came from and why it is a path.
