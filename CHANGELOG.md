@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-11-30] - Friendlier Share Card Copy
+
+**What changed:** Rewrote the Open Graph and Twitter card copy in `index.html`: `og:title`/`twitter:title` are now "Hi, I'm Talib 👋" and both descriptions read "Full-stack developer from India. I build web apps with TypeScript, Node.js, React and Vue — Nodus, Xypheria and Jobby." The search-engine description and `<title>` keep the keyword-focused "Talib Mushtaq Dar — Full-stack developer" wording.
+
+**Why:** The owner wants WhatsApp/Telegram/Slack previews to read like a personal intro rather than a directory listing.
+
+**Impact:** Shared links show the greeting, a one-line intro and the existing red/ink OG image. Search results are unchanged, since crawlers still use `<title>` and the `description` meta. WhatsApp caches previews per chat for up to a week, so re-sharing the bare URL may show the old text until the cache expires.
+
+
 ## [2026-11-30] - Avatar Peek on Load
 
 **What changed:** `BadgeColumn.vue` sets a one-shot `peeking` class 1.8s after mount (after the badge drop-in and copy stagger). While `front` is still active, the avatar runs `avatar-peek` for 2.4s: fades in from `scale(0.1)`, overshoots to `1.12`, settles at `1`, holds, then shrinks back under the 𝓣. `animationend` clears the class (matching the scoped keyframe name by prefix), any manual flip cancels it so it cannot replay on mouse leave, and `prefers-reduced-motion` skips it entirely. The timer is cleared on unmount.
