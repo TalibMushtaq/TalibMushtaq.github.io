@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-11-30] - One T Shape Everywhere
+
+**What changed:** Replaced the live `<text>𝓣</text>` in `src/components/ScriptT.vue`, `public/favicon.svg` and `public/script-t-favicon.svg` with the DejaVu Math TeX Gyre outline for U+1D4E3, converted to a path with fontTools and baked at the same 512x512 / font-size 320 / baseline 350 geometry as the owner's snippet (ink lands at `98,96`–`414,366`). Comments now record where the outline came from and why it is a path.
+
+**Why:** Chrome was picking Noto Sans Math for the font stack while other renderers picked DejaVu Math TeX Gyre, so the same page showed two different 𝓣 shapes (a looped bold T vs. a thinner slanted one). The owner wanted the DejaVu shape in Chrome and everywhere else.
+
+**Impact:** Navbar, badge, favicon and the OG card all show the identical glyph with no font dependency, so no viewer can fall back to tofu or a different design. Geometry is unchanged, so the navbar `3.6rem` box and the badge's `170x170` placement did not need touching. Verified the new shape in headless Chrome on the home badge, the navbar and the favicon.
+
+**Follow-ups:** The path is now the source of truth; to change the mark, re-run the fontTools `SVGPathPen` + `TransformPen` conversion rather than editing the text.
+
+
 ## [2026-11-30] - Drop the Country From the Share Card
 
 **What changed:** Removed "from India" from the `og:description` and `twitter:description` in `index.html`; both now read "Full-stack developer. I build web apps with TypeScript, Node.js, React and Vue — Nodus, Xypheria and Jobby." The `Person` schema still carries `addressCountry: "IN"` and the search description still says "in India".
