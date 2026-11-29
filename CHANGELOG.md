@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-11-30] - Avatar Peek on Load
+
+**What changed:** `BadgeColumn.vue` sets a one-shot `peeking` class 1.8s after mount (after the badge drop-in and copy stagger). While `front` is still active, the avatar runs `avatar-peek` for 2.4s: fades in from `scale(0.1)`, overshoots to `1.12`, settles at `1`, holds, then shrinks back under the 𝓣. `animationend` clears the class (matching the scoped keyframe name by prefix), any manual flip cancels it so it cannot replay on mouse leave, and `prefers-reduced-motion` skips it entirely. The timer is cleared on unmount.
+
+**Why:** The owner wanted a cue after load that the profile photo is hidden under the monogram.
+
+**Impact:** Every page load ends with the photo swelling out of the badge and retreating, without changing hover or tap behaviour. Hovering mid-peek hands over to the normal reveal; reduced-motion users see the static badge. Verified in headless Chromium: opacity peaks at 1 with the photo at full size, hover mid-peek shows the back face, leaving shows no replay, and reduced motion leaves the avatar at `scale(0.1)`, opacity 0.
+
+
 ## [2026-11-30] - Avatar Loads on Hover and on Tap
 
 **What changed:** Self-hosted the avatar at `public/avatar.webp` (400x400, 13 KB, converted from the GitHub image) and pointed `BadgeColumn.vue` at it instead of `avatars.githubusercontent.com`; the `<img>` is eager, has `width`/`height` and `decoding="async"`. Fixed the shape: the old `max-width`/`max-height` pair squashed the photo into an ellipse once it loaded, so it now uses `width: min(30vh, 50vw)`, `aspect-ratio: 1`, `object-fit: cover` and a 50% radius. Hover now uses `pointerenter`/`pointerleave` and ignores non-mouse pointers, and a `click` handler flips the badge on devices where `(hover: hover)` is false.

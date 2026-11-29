@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import ScriptT from './ScriptT.vue'
 import ThemeToggle from './ThemeToggle.vue'
 
@@ -15,10 +15,27 @@ const RING_RADIUS = 78
 const RING_TEXT = 'TALIB MUSHTAQ · FULL-STACK DEVELOPER · '
 
 const front = ref(true)
+// One-shot peek: after the entrance animation settles, the photo pops in over the
+// 𝓣 and shrinks away again, hinting that it is sitting underneath.
+const peeking = ref(false)
+let peekTimer
+
+function endPeek(event) {
+  // Scoped styles rename keyframes (`avatar-peek-<hash>`), so match the prefix.
+  if (
+    event.target?.classList.contains('avatar') &&
+    event.animationName.startsWith('avatar-peek')
+  ) {
+    peeking.value = false
+  }
+}
 const ringTextEl = ref(null)
 const measureEl = ref(null)
 
 function flip() {
+  // A manual flip cancels the load-time peek, otherwise leaving the badge would
+  // replay it because the one-shot class was still set.
+  peeking.value = false
   front.value = !front.value
 }
 
@@ -59,6 +76,19 @@ onMounted(() => {
   fitRing()
   // Web fonts can arrive after mount; re-fit once their metrics are final.
   document.fonts?.ready.then(fitRing)
+
+  // Wait for the badge drop-in (0.8s delay + 0.7s) and the copy stagger, then
+  // peek. Reduced-motion users skip it entirely.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reduceMotion) {
+    peekTimer = window.setTimeout(() => {
+      peeking.value = true
+    }, 1800)
+  }
+})
+
+onBeforeUnmount(() => {
+  window.clearTimeout(peekTimer)
 })
 </script>
 
@@ -67,10 +97,11 @@ onMounted(() => {
     <ThemeToggle class="change-theme" />
 
     <div
-      :class="{ rotating: true, front, back: !front }"
+      :class="{ rotating: true, front, back: !front, peeking }"
       @pointerenter="flipOnHover"
       @pointerleave="flipOnHover"
       @click="flipOnTap"
+      @animationend="endPeek"
     >
       <!-- Static monogram layer, revealed again when the avatar is not hovered. -->
       <svg class="static" viewBox="0 0 200 200" aria-label="Talib Mushtaq Dar">
@@ -253,6 +284,39 @@ onMounted(() => {
   opacity: 1;
   transform: scale(1);
   transform-origin: center center;
+}
+
+/*
+ * Load-time hint: once the entrance settles the photo swells over the 𝓣, holds
+ * for a beat, then shrinks back underneath. Only the front face runs it, so
+ * hovering mid-peek hands control to the normal reveal instead of fighting it.
+ */
+.front.peeking .avatar {
+  z-index: 5;
+  animation: avatar-peek 2.4s cubic-bezier(0.33, 0.1, 0.2, 1) both;
+}
+
+@keyframes avatar-peek {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
 }
 
 @media (max-width: 900px) {
