@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-11-30] - Confirm Location and Keep Email Off the Site
+
+**What changed:** Added `address.addressCountry: "IN"` to the `Person` schema and "in India" to the home description (both `index.html` and `DEFAULT_DESCRIPTION`). `jobTitle` stays "Full-Stack Developer" and no email is published; `site.email` remains empty so the contact list still has no mail row.
+
+**Why:** The owner confirmed `linkedin.com/in/talib-dar` is the right profile, chose full-stack developer as the title, asked for country-only location, and declined to expose an inbox to scrapers.
+
+**Impact:** Search results and link previews mention India, and structured data locates the person at country level without a street address or email. The contact page keeps GitHub, LinkedIn and X as the only channels.
+
+
 ## [2026-11-30] - SEO Pass, Red Favicon and an OG Card
 
 **What changed:** Retinted the favicon tile from amber `#f5a524` to `#ff3b3b`. Rewrote the head in `index.html`: full name in the title, a 140-character description, keywords, author, robots and theme-color meta, canonical link, `rel="me"` links, Open Graph tags (`og:site_name`, `og:locale`, `og:image` 1200x630 with dimensions and alt) and a `summary_large_image` Twitter card. Added JSON-LD `Person` + `WebSite` with `alternateName` for Talib Mushtaq, Dar Talib and Talib Dar. `src/router/index.js` now rewrites title, description, canonical and the og/twitter duplicates on every navigation, with per-route copy. New `public/robots.txt`, `public/sitemap.xml`, `public/CNAME` and `public/og-image.png` (generated from an SVG with `rsvg-convert`). Markup fixes: the home `h1` reads "Hi, I'm Talib Mushtaq", `/projects` and `/contact` gain `sr-only` `h1`s, project names are `h2`s, the decorative Contact word is a `span`, and the badge/avatar labels use the full name. Added an `.sr-only` utility to `theme.css` and name aliases to `site.js`.

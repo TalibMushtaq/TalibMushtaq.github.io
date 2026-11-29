@@ -13,7 +13,7 @@ if (window.location.hash.startsWith('#/')) {
 const SITE_URL = 'https://dartalib.tech'
 const SITE_NAME = 'Talib Mushtaq Dar'
 const DEFAULT_DESCRIPTION =
-  'Talib Mushtaq Dar (Talib Mushtaq) is a full-stack developer building TypeScript, Node.js, React and Vue apps like Nodus and Xypheria.'
+  'Talib Mushtaq Dar (Talib Mushtaq) is a full-stack developer in India building TypeScript, Node.js, React and Vue apps like Nodus and Xypheria.'
 
 const routes = [
   {
