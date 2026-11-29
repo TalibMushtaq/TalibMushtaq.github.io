@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026-11-30] - Red and Ink Palette
+
+**What changed:** Repainted the tokens in `src/styles/theme.css`: `--panel` and `--accent` are now `#ff3b3b`, `--on-panel`/`--on-accent` are `#ffffff`, the right-hand `--surface` is `#1f1f1f` with `--on-surface`/`--text` at `#f5f5f5`, and `--accent-text` reuses the accent instead of a darker shade. `--text-secondary` and `--border-on-panel` were retinted to translucent white, and `color-scheme` is now `dark`.
+
+**Why:** The owner supplied a fixed red/ink palette to replace the amber-on-cream one.
+
+**Impact:** The left block, navbar and cursor dot are red with white type; the right side is dark ink with light grey copy. Because the palette is a single scheme, the `:root.dark` override is gone and the theme toggle no longer changes any colour.
+
+**Follow-ups:** `src/composables/useTheme.js`, `src/components/ThemeToggle.vue` and its two mounts (`NavBar.vue`, `BadgeColumn.vue`) can be deleted if the owner wants the now-inert toggle removed.
+
 ## [2026-11-23] - Draw the Mark From 𝓣 and Fix Legacy Hash Links
 
 **What changed:** Replaced the mark outline in `src/components/ScriptT.vue` and `public/favicon.svg` with U+1D4E3 (MATHEMATICAL BOLD SCRIPT CAPITAL T), outlined from Noto Sans Math and scaled per surface (105.7x84 inside the badge ring, 42.8x34 on the 64px favicon tile). The navbar's `aspect-ratio` follows the glyph's tight viewBox (`930 / 739`). Also moved the `#/…` to `/…` rewrite from `src/main.js` into `src/router/index.js`, before `createRouter` reads the initial location.

@@ -1,7 +1,7 @@
 /*
  * Theme tokens and base styles for the whole site. The split-screen palette is the
- * source of truth: a warm panel block on the left, a near-black ink surface on the
- * right, and a single amber accent shared by headings, buttons and the cursor dot.
+ * source of truth: a red panel block on the left, a dark ink surface on the right,
+ * and a single red accent shared by headings, buttons and the cursor dot.
  */
 *,
 *::before,
@@ -12,33 +12,33 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Left colour block and the type that sits on it. Stays amber in both themes. */
-  --panel: #f5a524;
-  --on-panel: #1c1917;
+  /* Left colour block and the type that sits on it. */
+  --panel: #ff3b3b;
+  --on-panel: #ffffff;
 
-  /* Right side of the split — this is what the theme toggle repaints. */
-  --surface: #faf3e6;
-  --on-surface: #1c1917;
+  /* Right side of the split. */
+  --surface: #1f1f1f;
+  --on-surface: #f5f5f5;
 
-  /* Constant cream, used for type over the coloured project strips. */
-  --text: #faf3e6;
+  /* Constant light grey, used for type over the coloured project strips. */
+  --text: #f5f5f5;
 
-  /* Accent for headings, buttons and the cursor dot. --accent-text is a darker
-     shade of the same hue, because raw amber on cream is only ~1.9:1 contrast. */
-  --accent: #f5a524;
-  --on-accent: #1c1917;
-  --accent-text: #a65d00;
+  /* Accent for headings, buttons and the cursor dot. White on red clears AA, so
+     --accent-text can just reuse the accent instead of a darker shade. */
+  --accent: #ff3b3b;
+  --on-accent: #ffffff;
+  --accent-text: var(--accent);
 
   /* Derived aliases: component styles talk in roles, not raw hex. */
   --bg-primary: var(--surface);
   --text-primary: var(--on-surface);
-  --text-secondary: rgba(28, 25, 23, 0.62);
+  --text-secondary: rgba(245, 245, 245, 0.62);
   --accent-contrast: var(--on-accent);
   --cursor-color: var(--accent);
   --toggle-color: var(--on-panel);
-  --border-on-panel: rgba(28, 25, 23, 0.4);
+  --border-on-panel: rgba(255, 255, 255, 0.4);
 
   /* Shared entrance animation: sections rise into place on mount. */
   --animation-initial: rotateX(90deg) scale(1.35);
@@ -47,15 +47,11 @@
   --nav-height: 4rem;
 }
 
-/* Dark mode flips the right-hand surface to ink and the type to cream; the amber
-   block and its dark mark stay put so the split composition reads the same. */
-:root.dark {
-  color-scheme: dark;
-  --surface: #1c1917;
-  --on-surface: #faf3e6;
-  --accent-text: var(--accent);
-  --text-secondary: rgba(250, 243, 230, 0.62);
-}
+/*
+ * The palette above is a single fixed scheme: ink on the right, red on the left.
+ * The theme toggle no longer repaints anything, so it stays visually identical in
+ * both modes and the tokens are never overridden.
+ */
 
 @keyframes dropIn {
   0% {
