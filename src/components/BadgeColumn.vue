@@ -7,7 +7,9 @@ import ThemeToggle from './ThemeToggle.vue'
 // a rotating ring of type, and an avatar that swaps in on hover. The reference's
 // lettering is hand-drawn paths, so the ring is rebuilt as real text on a circular
 // path — that keeps every glyph and separator dot on the same curve.
-const avatarUrl = 'https://avatars.githubusercontent.com/u/137031918?v=4'
+// The avatar is served from public/avatar.webp instead of GitHub's CDN so the swap
+// cannot be left blank by a blocked request or a slow third-party fetch.
+const avatarUrl = '/avatar.webp'
 
 const RING_RADIUS = 78
 const RING_TEXT = 'TALIB MUSHTAQ · FULL-STACK DEVELOPER · '
@@ -18,6 +20,21 @@ const measureEl = ref(null)
 
 function flip() {
   front.value = !front.value
+}
+
+// Pointer events carry the input type, so compatibility mouse events synthesised
+// by a tap (which would otherwise flip the badge twice) are ignored here.
+function flipOnHover(event) {
+  if (event.pointerType !== 'mouse') return
+  flip()
+}
+
+// Touch screens never fire pointerenter, so the avatar stays hidden there. A tap
+// flips the badge instead; on hover-capable pointers the click is ignored so a
+// click cannot cancel the hover state.
+function flipOnTap() {
+  if (window.matchMedia('(hover: hover)').matches) return
+  flip()
 }
 
 /*
@@ -51,8 +68,9 @@ onMounted(() => {
 
     <div
       :class="{ rotating: true, front, back: !front }"
-      @mouseenter="flip"
-      @mouseleave="flip"
+      @pointerenter="flipOnHover"
+      @pointerleave="flipOnHover"
+      @click="flipOnTap"
     >
       <!-- Static monogram layer, revealed again when the avatar is not hovered. -->
       <svg class="static" viewBox="0 0 200 200" aria-label="Talib Mushtaq Dar">
@@ -100,7 +118,15 @@ onMounted(() => {
         </text>
       </svg>
 
-      <img class="avatar" :src="avatarUrl" alt="Talib Mushtaq Dar" loading="lazy" />
+      <!-- Eager, local and sized so the hover swap never flashes an empty frame. -->
+      <img
+        class="avatar"
+        :src="avatarUrl"
+        alt="Talib Mushtaq Dar"
+        width="400"
+        height="400"
+        decoding="async"
+      />
     </div>
   </div>
 </template>
@@ -210,9 +236,13 @@ onMounted(() => {
   grid-row: 1 / 1;
   grid-column: 1 / 1;
   z-index: 4;
-  max-width: 50vw;
-  max-height: 30vh;
-  border-radius: 100%;
+  /* Square and cropped: the max-width/max-height pair used to squash the photo
+     into an ellipse once the image actually loaded. */
+  width: min(30vh, 50vw);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
   opacity: 0;
   transform: scale(0.1);
   transition: 0.3s all;

@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-11-30] - Avatar Loads on Hover and on Tap
+
+**What changed:** Self-hosted the avatar at `public/avatar.webp` (400x400, 13 KB, converted from the GitHub image) and pointed `BadgeColumn.vue` at it instead of `avatars.githubusercontent.com`; the `<img>` is eager, has `width`/`height` and `decoding="async"`. Fixed the shape: the old `max-width`/`max-height` pair squashed the photo into an ellipse once it loaded, so it now uses `width: min(30vh, 50vw)`, `aspect-ratio: 1`, `object-fit: cover` and a 50% radius. Hover now uses `pointerenter`/`pointerleave` and ignores non-mouse pointers, and a `click` handler flips the badge on devices where `(hover: hover)` is false.
+
+**Why:** The owner reported the photo not appearing on hover and only the 𝓣 showing on mobile. Reproduced in headless Chromium: the flip class and opacity were correct, but the avatar request to GitHub's CDN never completed (`img.complete === false`), so the layer stayed blank. Mobile has no hover at all, so nothing ever triggered the swap.
+
+**Impact:** The photo appears reliably (no third-party request) and stays circular at every viewport. Desktop hover and mobile tap both show it; tapping again returns to the ring and 𝓣. Tap no longer double-flips from synthesised mouse events.
+
+**Follow-ups:** `public/avatar.webp` is now the source of truth for the photo; replace that file to update it. The existing GitHub avatar URL is no longer referenced anywhere.
+
+
 ## [2026-11-30] - Confirm Location and Keep Email Off the Site
 
 **What changed:** Added `address.addressCountry: "IN"` to the `Person` schema and "in India" to the home description (both `index.html` and `DEFAULT_DESCRIPTION`). `jobTitle` stays "Full-Stack Developer" and no email is published; `site.email` remains empty so the contact list still has no mail row.
