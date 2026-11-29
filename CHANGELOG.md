@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-11-30] - Drop the Country From the Share Card
+
+**What changed:** Removed "from India" from the `og:description` and `twitter:description` in `index.html`; both now read "Full-stack developer. I build web apps with TypeScript, Node.js, React and Vue — Nodus, Xypheria and Jobby." The `Person` schema still carries `addressCountry: "IN"` and the search description still says "in India".
+
+**Why:** The owner asked the share preview not to mention India.
+
+**Impact:** Chat previews no longer state a location. Search copy and structured data are untouched.
+
+
 ## [2026-11-30] - Friendlier Share Card Copy
 
 **What changed:** Rewrote the Open Graph and Twitter card copy in `index.html`: `og:title`/`twitter:title` are now "Hi, I'm Talib 👋" and both descriptions read "Full-stack developer from India. I build web apps with TypeScript, Node.js, React and Vue — Nodus, Xypheria and Jobby." The search-engine description and `<title>` keep the keyword-focused "Talib Mushtaq Dar — Full-stack developer" wording.
