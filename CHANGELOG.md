@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-12-01] - Keep the Badge Inside the Mobile Panel
+
+**What changed:** In `src/components/BadgeColumn.vue`, the `max-width: 900px` block now uses `padding-top: 0` instead of `var(--nav-height)`, sizes the badge layers at `30vh` (down from `32vh`), and clips the column with `overflow: hidden` so the entrance animation's transient 1.35x scale cannot spill out. Both `.rotate` and `.static` are still scaled 1.3x, so `30vh` renders as `39vh` inside the `40vh` panel.
+
+**Why:** The owner reported the ring and 𝓣 bleeding past the red panel into the dark section at tablet width. Home has no nav bar at that breakpoint, so the reserved nav-height padding plus the scaled badge made the composition taller than the panel.
+
+**Impact:** At 789x930 the bottom of the ring now clears the panel edge instead of being cut off; the phone layout at 390x844 and the desktop layout at 1280x800 are unchanged. Verified with headless Chromium screenshots before and after.
+
+**Follow-ups:** If the badge size changes again, keep the rendered size (base x 1.3) below the `40vh` panel height.
+
+
 ## [2026-11-30] - Favicon: Bigger Glyph, PNG Touch Icon, Cache Busted
 
 **What changed:** Cropped the nested viewBox in `public/favicon.svg` to the glyph's ink box (`98 96 316 270`) and scaled it to `44x37.6` inside the 64px tile, so the 𝓣 no longer sits in the 512 frame's padding. Added `public/apple-touch-icon.png` (180x180, opaque red, rendered from an SVG source with `rsvg-convert`) and pointed the `apple-touch-icon` link at it — iOS ignores SVG touch icons. The favicon link now carries `?v=2` so Chrome drops its cached copy of the old icon.

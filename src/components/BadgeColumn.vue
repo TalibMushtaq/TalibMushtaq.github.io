@@ -323,13 +323,20 @@ onBeforeUnmount(() => {
   .column {
     min-height: 100%;
     height: 40vh;
-    padding-top: var(--nav-height);
+    /* Home has no nav bar at this width, so reserving nav-height here only pushed
+       the scaled badge down and let the ring cross into the dark section. */
+    padding-top: 0;
+    /* The entrance animation briefly scales above 1; clip that rather than let it
+       bleed into the next section. The settled badge still fits inside. */
+    overflow: hidden;
   }
 
   .rotate,
   .static {
-    width: 32vh;
-    height: 32vh;
+    /* Both layers are scaled 1.3x, so 30vh renders as 39vh and stays inside the
+       40vh panel with room for the ring's curve. */
+    width: 30vh;
+    height: 30vh;
   }
 }
 </style>
