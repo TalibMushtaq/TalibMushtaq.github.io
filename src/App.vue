@@ -63,9 +63,10 @@ onBeforeUnmount(() => {
 
 <template>
   <router-view v-slot="{ Component }">
-    <!-- No `appear`: the first view must paint at full opacity. The enter fade
-         (opacity 0) otherwise delays FCP and, if Lighthouse stops tracing during
-         it, becomes another NO_FCP source. Route changes still fade. -->
+    <!-- No `appear`: the first view must paint at full opacity. An opacity-animated
+         wrapper keeps Chrome from recording the text as a contentful paint, which
+         is the NO_FCP PSI reported. main.js also mounts after router.isReady() so
+         the initial view is present from the first render; later routes still fade. -->
     <transition name="fade" mode="out-in">
       <component :is="Component" />
     </transition>

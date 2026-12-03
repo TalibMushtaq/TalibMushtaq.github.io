@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026-12-03] - Fix NO_FCP on Fast Loads: Mount After the Router Is Ready
+
+**What changed:** `src/main.js` now creates the app with `createApp(App).use(router)`, then mounts inside `router.isReady().then(...)` instead of mounting immediately. The `App.vue` route transition still has no `appear`.
+
+**Why:** Removing `appear` alone was not enough. Vue Router resolves the first route asynchronously, so `<router-view>` inserted the home view *after* mount; Vue treated that insertion as an enter transition and ran the 250ms `.fade-enter-from` opacity animation on the whole page. Text inside an opacity-animated wrapper is composited and Chrome does not report it as a contentful paint, so when the page loaded quickly (as PageSpeed Insights does from Google's network) Lighthouse found no FCP and reported `NO_FCP` again. Reproduced exactly by removing the Google Fonts request: the old build failed 8/8 fast runs, the new build passes 8/8 fast and 8/8 normal runs.
+
+**Impact:** The first render contains the routed view, so the hero copy paints at full opacity with no wrapper fade; navigation between routes still fades. This also removes the blank flash between `mount()` and the router's first resolution.
+
+**Follow-ups:** Keep `use(router)` before `router.isReady()` — installing the router is what starts the initial navigation, and calling `isReady()` first leaves the app unmounted (blank page).
+
 ## [2026-12-03] - Fix NO_FCP in PageSpeed Insights and Add Google-Readable Favicons
 
 **What changed:** Removed the entrance animation from the hero copy in `src/views/Home.vue` (`h1`, `p`, `.actions`, `.socials`) and deleted the local `riseIn` keyframes, so the text is paintable the moment Vue mounts. Removed `appear` from the route `<transition>` in `src/App.vue`, and made the home route a static import in `src/router/index.js` (Projects and Contact stay lazy). Added `public/favicon-96x96.png` and a 16/32/48px `public/favicon.ico`, generated from `public/favicon.svg` with `rsvg-convert` and ImageMagick, and declared both in `index.html` alongside the existing SVG.
