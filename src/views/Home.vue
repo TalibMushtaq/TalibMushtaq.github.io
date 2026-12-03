@@ -122,39 +122,24 @@ import { socials } from '../data/site.js'
   max-width: 480px;
 }
 
+/*
+ * The hero copy carries no entrance animation on purpose. Chrome's paint timing
+ * ignores text that is transparent or still being composited by a transform
+ * animation, so animating this copy made FCP/LCP unreliable: Lighthouse often
+ * finished before any contentful paint and reported "NO_FCP", and real LCP was
+ * pushed past 1.5s. The badge still animates; the copy must be paintable at mount.
+ */
 h1 {
   color: var(--accent-text);
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1em;
   margin-bottom: 0.35em;
-  opacity: 0;
-  transform-style: preserve-3d;
-  transform-origin: top center;
-  transform: var(--animation-initial);
-  animation: var(--animation);
-  animation-delay: 0.1s;
 }
 
 p {
   color: var(--text-primary);
   line-height: 1.65;
   margin-bottom: 1em;
-  opacity: 0;
-  transform-style: preserve-3d;
-  transform-origin: top center;
-  transform: var(--animation-initial);
-  animation: var(--animation);
-  animation-delay: 0.2s;
-}
-
-/* Paragraphs share one animation; staggering each by a fraction keeps the copy
-   from landing as a single block. */
-p:nth-of-type(2) {
-  animation-delay: 0.3s;
-}
-
-p:nth-of-type(3) {
-  animation-delay: 0.4s;
 }
 
 p > a {
@@ -175,12 +160,6 @@ p > a:hover {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 0.5em;
-  opacity: 0;
-  transform-style: preserve-3d;
-  transform-origin: top center;
-  transform: var(--animation-initial);
-  animation: var(--animation);
-  animation-delay: 0.45s;
 }
 
 .btn {
@@ -227,12 +206,6 @@ p > a:hover {
   gap: 1.2rem;
   /* Extra room above so the hover label has space and does not cover the buttons. */
   margin-top: 2.5em;
-  opacity: 0;
-  transform-style: preserve-3d;
-  transform-origin: top center;
-  transform: var(--animation-initial);
-  animation: var(--animation);
-  animation-delay: 0.55s;
 }
 
 .socials a {

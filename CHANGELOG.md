@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026-12-03] - Fix NO_FCP in PageSpeed Insights and Add Google-Readable Favicons
+
+**What changed:** Removed the entrance animation from the hero copy in `src/views/Home.vue` (`h1`, `p`, `.actions`, `.socials`) and deleted the local `riseIn` keyframes, so the text is paintable the moment Vue mounts. Removed `appear` from the route `<transition>` in `src/App.vue`, and made the home route a static import in `src/router/index.js` (Projects and Contact stay lazy). Added `public/favicon-96x96.png` and a 16/32/48px `public/favicon.ico`, generated from `public/favicon.svg` with `rsvg-convert` and ImageMagick, and declared both in `index.html` alongside the existing SVG.
+
+**Why:** PageSpeed Insights reported `NO_FCP` for every metric because Chrome's paint timing ignores text hidden behind an `opacity: 0` entrance (and, on Chrome 157, text still on a composited transform-animation layer). Lighthouse could finish its trace before the animation revealed the copy, so FCP, LCP and all dependent audits errored. Reproduced locally with Lighthouse 13.6 and Chrome 157: the old build failed intermittently, the new build passed 10/10 runs with FCP/LCP around 1.9s. Google Search only supports BMP/GIF/ICO/PNG/JPEG/PPM/TIFF favicons, so the SVG-only declaration left Search Console showing a stale property icon.
+
+**Impact:** Home paints immediately at mount instead of after the copy stagger; the badge drop-in and route-change fades are unchanged. PageSpeed's mobile performance score is now calculated (0.95–0.98 locally) instead of erroring. Projects/Contact remain code-split. Google needs to recrawl the home page before the new favicon appears in Search, which can take days to weeks.
+
+**Follow-ups:** To change the icon, regenerate `favicon-96x96.png` and `favicon.ico` from `favicon.svg` and bump the SVG `?v=`. Search Console's blank Overview pane is a Google-side loading issue, not a site error — test it in a private window or check Google's status dashboard if it persists.
+
 ## [2026-12-01] - Keep the Badge Inside the Mobile Panel
 
 **What changed:** In `src/components/BadgeColumn.vue`, the `max-width: 900px` block now uses `padding-top: 0` instead of `var(--nav-height)`, sizes the badge layers at `30vh` (down from `32vh`), and clips the column with `overflow: hidden` so the entrance animation's transient 1.35x scale cannot spill out. Both `.rotate` and `.static` are still scaled 1.3x, so `30vh` renders as `39vh` inside the `40vh` panel.

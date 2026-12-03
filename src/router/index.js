@@ -2,6 +2,10 @@
 // build copies index.html to 404.html; Pages serves that for /projects and /contact
 // and the router takes over. See the `build` script in package.json.
 import { createRouter, createWebHistory } from 'vue-router'
+// Home is the landing page, so it ships in the entry bundle instead of a lazy
+// chunk: that removes one request from the critical path before the hero can paint.
+// Projects and Contact stay lazy because they are only needed after navigation.
+import Home from '../views/Home.vue'
 
 // Links shared before the switch to history mode look like /#/projects. Normalize
 // them before createRouter reads the initial location, otherwise the app starts on
@@ -19,7 +23,7 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: () => import('../views/Home.vue'),
+    component: Home,
     meta: {
       title: 'Talib Mushtaq Dar — Full-stack developer',
       description: DEFAULT_DESCRIPTION,

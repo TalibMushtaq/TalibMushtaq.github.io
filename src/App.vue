@@ -63,7 +63,10 @@ onBeforeUnmount(() => {
 
 <template>
   <router-view v-slot="{ Component }">
-    <transition name="fade" mode="out-in" appear>
+    <!-- No `appear`: the first view must paint at full opacity. The enter fade
+         (opacity 0) otherwise delays FCP and, if Lighthouse stops tracing during
+         it, becomes another NO_FCP source. Route changes still fade. -->
+    <transition name="fade" mode="out-in">
       <component :is="Component" />
     </transition>
   </router-view>
